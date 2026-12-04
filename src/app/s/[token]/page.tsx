@@ -23,16 +23,21 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { token } = await params;
+  // Refused or expired token: no name and no figure in the tab title or the
+  // link preview. {} keeps the site-wide defaults, the same title a refused
+  // token's 404 page already shows.
+  if (!isTokenShape(token)) return {};
   const db = getDB();
   const { data } = await db
     .from('personalized_links')
-    .select('first_name, last_name, property_address, county, estimated_surplus_low, estimated_surplus_high, relationship')
+    .select('first_name, last_name, property_address, county, estimated_surplus_low, estimated_surplus_high, relationship, expires_at')
     .eq('token', token)
     .single();
 
   if (!data) {
     return { title: 'FundLocators' };
   }
+  if (isExpired(data.expires_at)) return {};
 
   // Pull relationship-aware copy through the shared template helper so
   // the iMessage title + description align with the OG image headline
