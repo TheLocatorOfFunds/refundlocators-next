@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import PersonalizedClient from './PersonalizedClient';
 import type { PersonalizedLink } from '@/lib/supabase';
 import { copyFor, type Relationship } from './copy';
+import { isTokenShape, isExpired } from './linkGuard';
 import './pass.css';
 import './lauren-ai.css';
 
@@ -115,7 +116,7 @@ export default async function PersonalizedPage({ params }: Props) {
   const { token } = await params;
 
   // Obvious junk (crawler probes, truncated URLs) still gets a plain 404.
-  if (!/^[1-9A-HJ-NP-Za-km-z]{4,12}$/.test(token)) return notFound();
+  if (!isTokenShape(token)) return notFound();
 
   const db = getDB();
 
@@ -126,7 +127,7 @@ export default async function PersonalizedPage({ params }: Props) {
     .single();
 
   if (!link) return <LinkFallback />;
-  if (new Date(link.expires_at) < new Date()) {
+  if (isExpired(link.expires_at)) {
     return <LinkFallback firstName={link.first_name} />;
   }
 

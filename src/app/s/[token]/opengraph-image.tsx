@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { createClient } from '@supabase/supabase-js';
 import { copyFor, type Relationship } from './copy';
+import { isTokenShape, isExpired } from './linkGuard';
 
 // Per-token OpenGraph image — same design language as the site-wide
 // /opengraph-image, with the lead's name + amount + county dusted in.
@@ -25,8 +26,15 @@ function fmtMoney(n: number | null): string {
   return '$' + Math.round(n).toLocaleString('en-US');
 }
 
+// A refused or expired token gets a plain 404, never an image. Same checks as
+// page.tsx (./linkGuard). 404 rather than a generic brand image: nothing about
+// the person can leak, it matches the page's own 404 for refused tokens, and an
+// expired link's preview simply shows no picture.
+const notFoundImage = () => new Response('Not found', { status: 404, headers: { 'cache-control': 'no-store' } });
+
 export default async function OGImage({ params }: Props) {
   const { token } = await params;
+  if (!isTokenShape(token)) return notFoundImage();
   const db = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
@@ -34,9 +42,11 @@ export default async function OGImage({ params }: Props) {
   );
   const { data } = await db
     .from('personalized_links')
-    .select('first_name, last_name, property_address, county, estimated_surplus_low, estimated_surplus_high, relationship')
+    .select('first_name, last_name, property_address, county, estimated_surplus_low, estimated_surplus_high, relationship, expires_at')
     .eq('token', token)
     .single();
+
+  if (!data || isExpired(data.expires_at)) return notFoundImage();
 
   const surplus = data?.estimated_surplus_low ?? data?.estimated_surplus_high ?? null;
   const surplusFmt = surplus != null ? fmtMoney(surplus) : null;
