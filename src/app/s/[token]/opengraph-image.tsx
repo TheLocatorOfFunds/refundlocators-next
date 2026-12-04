@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { createClient } from '@supabase/supabase-js';
 import { copyFor, type Relationship } from './copy';
-import { isTokenShape, isExpired } from './linkGuard';
+import { isTokenShape, isExpired, publicFigure } from './linkGuard';
 
 // Per-token OpenGraph image — same design language as the site-wide
 // /opengraph-image, with the lead's name + amount + county dusted in.
@@ -21,10 +21,6 @@ interface Props {
   params: Promise<{ token: string }>;
 }
 
-function fmtMoney(n: number | null): string {
-  if (n == null) return '';
-  return '$' + Math.round(n).toLocaleString('en-US');
-}
 
 // A refused or expired token gets a plain 404, never an image. Same checks as
 // page.tsx (./linkGuard). 404 rather than a generic brand image: nothing about
@@ -42,14 +38,15 @@ export default async function OGImage({ params }: Props) {
   );
   const { data } = await db
     .from('personalized_links')
-    .select('first_name, last_name, property_address, county, estimated_surplus_low, estimated_surplus_high, relationship, expires_at')
+    .select('first_name, last_name, property_address, county, relationship, expires_at')
     .eq('token', token)
     .single();
 
   if (!data || isExpired(data.expires_at)) return notFoundImage();
 
-  const surplus = data?.estimated_surplus_low ?? data?.estimated_surplus_high ?? null;
-  const surplusFmt = surplus != null ? fmtMoney(surplus) : null;
+  // No amount on the image unless publicFigure() allows one (court-quoted in
+  // ATLAS and fresh); today it never does.
+  const surplusFmt = publicFigure(data);
   const county = (data?.county || '').trim();
   const address = (data?.property_address || '').trim();
 

@@ -21,3 +21,16 @@ export const isExpired = (expiresAt: string | null | undefined, now: Date = new 
   const t = new Date(expiresAt).getTime();
   return Number.isNaN(t) || t < now.getTime();
 };
+
+// The dollar figure any /s surface may print (title, preview text, image).
+// Rule (CEO-Mini 12-03): a homeowner page or its preview shows a figure only
+// when it is court-quoted in ATLAS and fresh; otherwise no figure, and "The
+// Clerk of Courts is holding $X" never appears on an estimate.
+// personalized_links carries only estimated_surplus_low/high (estimates, with
+// no court basis or read date), so today this is always null and copyFor()
+// falls back to its no-amount wording. When the link row gains an ATLAS
+// court-quoted figure + read date, decide it here and only here.
+export const publicFigure = (link: unknown): string | null => {
+  void link;
+  return null;
+};

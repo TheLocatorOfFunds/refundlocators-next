@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import PersonalizedClient from './PersonalizedClient';
 import type { PersonalizedLink } from '@/lib/supabase';
 import { copyFor, type Relationship } from './copy';
-import { isTokenShape, isExpired } from './linkGuard';
+import { isTokenShape, isExpired, publicFigure } from './linkGuard';
 import './pass.css';
 import './lauren-ai.css';
 
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const db = getDB();
   const { data } = await db
     .from('personalized_links')
-    .select('first_name, last_name, property_address, county, estimated_surplus_low, estimated_surplus_high, relationship, expires_at')
+    .select('first_name, last_name, property_address, county, relationship, expires_at')
     .eq('token', token)
     .single();
 
@@ -42,10 +42,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Pull relationship-aware copy through the shared template helper so
   // the iMessage title + description align with the OG image headline
   // + the page hero.
-  const surplus = data.estimated_surplus_low ?? data.estimated_surplus_high ?? null;
-  const surplusFmt = typeof surplus === 'number'
-    ? `$${Math.round(surplus).toLocaleString('en-US')}`
-    : null;
+  // No amount in the title or preview text unless publicFigure() allows one
+  // (court-quoted in ATLAS and fresh); today it never does.
+  const surplusFmt = publicFigure(data);
   const copy = copyFor({
     firstName: data.first_name,
     lastName: data.last_name,
