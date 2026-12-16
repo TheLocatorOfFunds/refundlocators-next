@@ -16,9 +16,7 @@ export const CONFIG = {
   GET_CASE_URL:    process.env.NEXT_PUBLIC_GET_CASE_URL    || `${SUPABASE_FN}/get-case`,
   LAUREN_DISABLED: LAUREN_DISABLED_RAW === 'true' || LAUREN_DISABLED_RAW === '1' || LAUREN_DISABLED_RAW === 'yes',
   LAUREN_DISABLED_MESSAGE:
-    "Lauren is temporarily offline. Please email hello@refundlocators.com or call (513) 516-2306 — we'll respond within one business day.",
-  NATHAN_PHONE: '+15135162306',
-  NATHAN_PHONE_DISPLAY: '(513) 516-2306',
+    "Lauren is temporarily offline. Please check back soon.",
 };
 
 export const OHIO_COUNTIES = [

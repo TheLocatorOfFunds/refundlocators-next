@@ -19,9 +19,6 @@ export default function TermsPage() {
         <Link href="/" style={{ fontWeight: 700, fontSize: 16, color: 'var(--cream)', textDecoration: 'none', letterSpacing: '-.02em' }}>
           RefundLocators
         </Link>
-        <a href="tel:+15135162306" style={{ fontSize: 13, color: 'var(--gold)', textDecoration: 'none', fontWeight: 600 }}>
-          (513) 516‑2306
-        </a>
       </nav>
 
       <div style={{ maxWidth: 680, margin: '0 auto', padding: '60px 24px 100px' }}>
@@ -86,7 +83,7 @@ export default function TermsPage() {
         <Section title="Contact">
           FundLocators LLC · RefundLocators<br />
           Nathan Johnson, CEO<br />
-          <a href="tel:+15135162306" style={{ color: 'var(--gold)' }}>(513) 516‑2306</a>
+          <Link href="/" style={{ color: 'var(--gold)' }}>Message us through the chat on our home page</Link>
         </Section>
 
         <div style={{ marginTop: 48, paddingTop: 24, borderTop: '1px solid var(--border)', display: 'flex', gap: 20 }}>

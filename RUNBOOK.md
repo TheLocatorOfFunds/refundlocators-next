@@ -19,7 +19,7 @@ vercel --prod --yes
 
 Once the deploy finishes (~60 sec), every page on refundlocators.com that uses the chat widget will render:
 
-> "Lauren is temporarily offline. Please email hello@refundlocators.com or call (513) 516-2306 — we'll respond within one business day."
+> "Lauren is temporarily offline. Please check back soon."
 
 The user can still type, but every send replays the same offline message — no fetch to lauren-chat happens.
 

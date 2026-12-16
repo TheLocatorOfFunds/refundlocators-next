@@ -19,9 +19,6 @@ export default function PrivacyPage() {
         <Link href="/" style={{ fontWeight: 700, fontSize: 16, color: 'var(--cream)', textDecoration: 'none', letterSpacing: '-.02em' }}>
           RefundLocators
         </Link>
-        <a href="tel:+15135162306" style={{ fontSize: 13, color: 'var(--gold)', textDecoration: 'none', fontWeight: 600 }}>
-          (513) 516‑2306
-        </a>
       </nav>
 
       <div style={{ maxWidth: 680, margin: '0 auto', padding: '60px 24px 100px' }}>
@@ -34,8 +31,7 @@ export default function PrivacyPage() {
         <p style={{ fontSize: 13, color: 'var(--cream-45)', marginBottom: 48 }}>Effective {EFFECTIVE}</p>
 
         <Section title="Who we are">
-          RefundLocators is a trade name of FundLocators LLC, an Indiana limited liability company operating in Ohio. We help former homeowners locate and recover government-held surplus funds from foreclosure sales. Our principal contact is Nathan Johnson, CEO, reachable at{' '}
-          <a href="tel:+15135162306" style={{ color: 'var(--gold)' }}>(513) 516‑2306</a>.
+          RefundLocators is a trade name of FundLocators LLC, an Indiana limited liability company operating in Ohio. We help former homeowners locate and recover government-held surplus funds from foreclosure sales. Our principal contact is Nathan Johnson, CEO. You can reach us through the chat on our <Link href="/" style={{ color: 'var(--gold)' }}>home page</Link>.
         </Section>
 
         <Section title="Information we collect">
@@ -68,8 +64,7 @@ export default function PrivacyPage() {
         </Section>
 
         <Section title="Your rights">
-          You have the right to access, correct, or delete your personal information. To make a request, contact Nathan Johnson at{' '}
-          <a href="tel:+15135162306" style={{ color: 'var(--gold)' }}>(513) 516‑2306</a> or email us directly. We will respond within 30 days.
+          You have the right to access, correct, or delete your personal information. To make a request, contact us through the chat on our <Link href="/" style={{ color: 'var(--gold)' }}>home page</Link>. We will respond within 30 days.
         </Section>
 
         <Section title="Cookies">
@@ -83,7 +78,7 @@ export default function PrivacyPage() {
         <Section title="Contact">
           FundLocators LLC · RefundLocators<br />
           Nathan Johnson, CEO<br />
-          <a href="tel:+15135162306" style={{ color: 'var(--gold)' }}>(513) 516‑2306</a>
+          <Link href="/" style={{ color: 'var(--gold)' }}>Message us through the chat on our home page</Link>
         </Section>
 
         <div style={{ marginTop: 48, paddingTop: 24, borderTop: '1px solid var(--border)', display: 'flex', gap: 20 }}>

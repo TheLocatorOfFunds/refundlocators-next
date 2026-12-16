@@ -104,9 +104,6 @@ function LinkFallback({ firstName }: { firstName?: string | null }) {
             <span>Search my address</span>
             <span className="pass-arrow" aria-hidden="true">→</span>
           </a>
-          <a className="pass-cta-secondary" href="sms:+15135162306?&body=Hi%2C%20my%20RefundLocators%20link%20expired%20%E2%80%94%20can%20you%20send%20a%20new%20one%3F">
-            Text us for a fresh link
-          </a>
         </div>
         <div className="pass-legal">
           FundLocators LLC · Licensed Ohio attorney files · Contingency fee in writing · $0 upfront

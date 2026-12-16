@@ -6,15 +6,13 @@
  * Mirrors the .home-* class set in pass.css (shipped with the design).
  * Uses /api/search to look up a former address. On success we either
  * redirect to /s/{token} (when a personalized link exists) or render a
- * "we found something" callout that nudges the user to text Nathan with
- * the address pre-filled.
+ * "we found something" callout that points them to Lauren.
  */
 
 import { useRef, useState } from 'react';
 import type { SearchResult } from '@/lib/supabase';
 import LaurenSheet from '@/components/LaurenSheet';
 import { trackEvent } from '@/components/TrafficBeacon';
-import { CONFIG } from '@/lib/config';
 
 // The three homepage doors ("Where are you right now?"). 'sold' is the core
 // surplus path (address check), 'home' is the pre-auction/Defender path,
@@ -296,9 +294,6 @@ export default function HomeClient() {
                 <span className="home-lauren-cta-dot" aria-hidden="true" />
                 <span>Talk it through with Lauren now</span>
               </button>
-              <a className="pass-cta-secondary home-door-panel-cta" href={`sms:${CONFIG.NATHAN_PHONE}`}>
-                Or text Nathan directly — {CONFIG.NATHAN_PHONE_DISPLAY}
-              </a>
             </div>
           )}
 
@@ -432,18 +427,6 @@ export default function HomeClient() {
           </button>
           </>)}
 
-          {/* "Run by one person you can actually call" — so the number is
-              actually here. Nathan's cell (decided 2026-09-18), same number
-              as /is-this-legit and /story. */}
-          <div className="home-phone">
-            Questions? Call or text Nathan directly:{' '}
-            <a href={`tel:${CONFIG.NATHAN_PHONE}`}>{CONFIG.NATHAN_PHONE_DISPLAY}</a>
-            <div className="home-phone-sub">
-              If he&apos;s free during business hours he picks up. If not,{' '}
-              <a href={`sms:${CONFIG.NATHAN_PHONE}`}>text</a> — he replies the same day.
-            </div>
-          </div>
-
           {/* When real recoveries land, render: "$X returned to N Ohio families".
               Until then, a defensible pride-of-place line. */}
           {recoveryTotal !== null ? (
@@ -504,7 +487,7 @@ export default function HomeClient() {
             </div>
           ) : (
             <div className="home-trust">
-              A real company · run by one person you can actually call
+              A real company · run by its founder
             </div>
           )}
 

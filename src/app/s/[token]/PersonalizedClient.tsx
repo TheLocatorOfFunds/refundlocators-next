@@ -445,13 +445,13 @@ function FounderNote({ relationship }: { relationship: Relationship }) {
         />
       </div>
       <div className="pass-founder-caption">
-        Nathan Johnson · Founder · <a href={`sms:${CONFIG.NATHAN_PHONE}`}>{CONFIG.NATHAN_PHONE_DISPLAY}</a>
+        Nathan Johnson · Founder
       </div>
     </section>
   );
 }
 
-function CaseCard({ token }: { token: TokenView }) {
+function CaseCard({ token, onTalkToLauren }: { token: TokenView; onTalkToLauren: () => void }) {
   // "Verify it yourself" — the county's own website is the one trust signal
   // we can't fake. Only rendered when the county has a real clerk URL
   // (no Google-search fallback here; a search link reads weaker than nothing).
@@ -477,10 +477,6 @@ function CaseCard({ token }: { token: TokenView }) {
       token.confirmed ? { num: token.confirmedAmount ?? 0, sign: '' } : null,
     ],
   ];
-
-  const smsBody = encodeURIComponent(
-    `Hi Lauren, this is ${[token.firstName, token.lastName].filter(Boolean).join(' ').trim() || 'someone tapping the link'}. I tapped the link about ${token.propertyAddress}.`
-  );
 
   return (
     <section className="pass-section pass-case-section">
@@ -535,7 +531,7 @@ function CaseCard({ token }: { token: TokenView }) {
         </a>
       )}
 
-      <a className="pass-nathan" href={`sms:+15135162306?&body=${smsBody}`}>
+      <button type="button" className="pass-nathan" onClick={onTalkToLauren}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="pass-nathan-avatar pass-nathan-avatar-img"
@@ -546,14 +542,14 @@ function CaseCard({ token }: { token: TokenView }) {
         />
         <div className="pass-nathan-text">
           <div className="pass-nathan-name">Talk with Lauren</div>
-          <div className="pass-nathan-sub">Your surplus case agent · tap to text</div>
+          <div className="pass-nathan-sub">Your surplus case agent · tap to chat</div>
         </div>
         <div className="pass-nathan-chevron" aria-hidden="true">
           <svg width="10" height="14" viewBox="0 0 10 14" fill="none">
             <path d="M2 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
-      </a>
+      </button>
     </section>
   );
 }
@@ -584,10 +580,6 @@ const FAQS: Array<{ q: string; a: string }> = [
   {
     q: 'How long does it take?',
     a: `The attorney files within 7 business days of your signed agreement. After that, most Ohio counties release funds in 30–90 days. We text you at every stage. No chasing, no phone trees.`,
-  },
-  {
-    q: 'Prefer to talk to a person?',
-    a: `Of course. Text our team at (513) 516-2306 and a real person will get back to you. Otherwise the AI agent above can answer most questions about your case at {address} 24/7.`,
   },
 ];
 
@@ -846,14 +838,6 @@ function ClaimModal({
               <div className="claim-done-v">{claimReference}</div>
             </div>
 
-            <a className="claim-done-vcard" href="/s-assets/refundlocators.vcf" download="RefundLocators.vcf">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <circle cx="7" cy="4.5" r="2.5" stroke="currentColor" strokeWidth="1.25" />
-                <path d="M2 12.5c.6-2.4 2.6-3.5 5-3.5s4.4 1.1 5 3.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
-              </svg>
-              Save our contact — so you know it&apos;s us when we text
-            </a>
-
             <button type="button" className="claim-done-close" onClick={onClose}>
               Close
             </button>
@@ -931,12 +915,12 @@ function LaurenAISheet({
       storeLaurenCredential(data.visitor_credential);
       if (data.session_id) setSessionId(data.session_id);
       const reply = (data.reply || '').trim()
-        || `Sorry — I'm having a hiccup on my end. You can text our team at (513) 516-2306 and we'll get right back to you.`;
+        || `Sorry — I'm having a hiccup on my end. Please try again in a minute.`;
       setMessages([...next, { role: 'assistant', content: reply }]);
     } catch {
       setMessages([...next, {
         role: 'assistant',
-        content: `Sorry — I'm having a hiccup on my end. You can text our team at (513) 516-2306 and we'll get right back to you.`,
+        content: `Sorry — I'm having a hiccup on my end. Please try again in a minute.`,
       }]);
     } finally {
       setThinking(false);
@@ -1036,8 +1020,7 @@ function LaurenAISheet({
         </div>
 
         <div className="la-foot">
-          AI agent · trained on Ohio surplus funds law. For a human, text{' '}
-          <a href="sms:+15135162306">(513) 516-2306</a>.
+          AI agent · trained on Ohio surplus funds law.
         </div>
       </div>
     </div>
@@ -1073,7 +1056,7 @@ export default function PersonalizedClient({ link }: { link: PersonalizedLink })
       />
       <WhyWeReachOut copy={buildCopy(token)} onStartClaim={openClaim} />
       <FounderNote relationship={token.relationship} />
-      <CaseCard token={token} />
+      <CaseCard token={token} onTalkToLauren={openLauren} />
       <FAQ token={token} />
 
       <ClaimModal open={modalOpen} onClose={() => setModalOpen(false)} token={token} />

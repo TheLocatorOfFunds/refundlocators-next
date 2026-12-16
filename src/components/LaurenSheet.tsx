@@ -307,14 +307,14 @@ export default function LaurenSheet({
         setSessionId(data.session_id);
       }
       const reply = ((data && typeof data.reply === 'string') ? data.reply : '').trim()
-        || `Sorry — I had trouble with that. You can text our team at (513) 516-2306 and we'll get right back to you.`;
+        || `Sorry — I had trouble with that. Please try again in a minute.`;
       finishWith(reply);
     } catch (err) {
       const aborted = (err as Error)?.name === 'AbortError';
       finishWith(
         aborted
-          ? `That took too long on my end. Try once more, or text our team at (513) 516-2306.`
-          : `Sorry — I'm having a hiccup on my end. You can text our team at (513) 516-2306 and we'll get right back to you.`
+          ? `That took too long on my end. Please try once more.`
+          : `Sorry — I'm having a hiccup on my end. Please try again in a minute.`
       );
     } finally {
       clearTimeout(timeoutId);
@@ -441,8 +441,7 @@ export default function LaurenSheet({
         </div>
 
         <div className="la-foot">
-          AI agent · surplus funds, answered straight · nationwide. For a human, text{' '}
-          <a href="sms:+15135162306">(513) 516-2306</a>.
+          AI agent · surplus funds, answered straight · nationwide.
         </div>
       </div>
     </div>

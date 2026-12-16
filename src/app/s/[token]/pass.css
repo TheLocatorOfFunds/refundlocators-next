@@ -781,6 +781,10 @@
   border-radius: 16px;
   text-decoration: none;
   color: inherit;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   transition: background 120ms ease;
 }
 .pass-nathan:hover { background: rgba(240, 236, 228, 0.05); }

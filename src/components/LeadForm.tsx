@@ -32,11 +32,11 @@ export default function LeadForm({ counties }: { counties: string[] }) {
         form.reset();
       } else {
         setStatus('error');
-        setMsg('Something went wrong. Call Nathan directly at (513) 516-2306.');
+        setMsg('Something went wrong. Please try again in a minute.');
       }
     } catch {
       setStatus('error');
-      setMsg('Network error. Call Nathan directly at (513) 516-2306.');
+      setMsg('Network error. Please try again in a minute.');
     }
   };
 

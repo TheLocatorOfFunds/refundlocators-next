@@ -129,12 +129,6 @@ export default function StoryPage() {
             sign. You can verify them at the Ohio Supreme Court&apos;s attorney
             registry while you read the contract.
           </li>
-          <li>
-            <strong>My direct cell is on every page.</strong>{' '}
-            <a href="tel:+15135162306" style={S.link}>(513) 516-2306</a>. Not a
-            call center. Not an answering service. If you call during business
-            hours and I&apos;m free, I pick up. If I don&apos;t, I text back.
-          </li>
         </ul>
 
         {/* The math — Option C from the conversation: illustrative example */}
@@ -172,19 +166,10 @@ export default function StoryPage() {
             <div style={S.founderName}>Nathan Johnson</div>
             <div style={S.founderRole}>Founder · RefundLocators</div>
             <div style={S.founderRole}>Cincinnati, Ohio</div>
-            <div style={S.founderRole}>
-              <a href="tel:+15135162306" style={S.link}>(513) 516-2306</a>
-              {' · '}
-              direct line, any business day
-            </div>
           </div>
         </div>
         <p style={S.p}>
-          I&apos;m the founder. I run this company. My phone number is on this
-          page because I believe the homeowners who lost properties to foreclosure
-          deserve to talk to a person, not a call center. If you tap that number
-          and I don&apos;t pick up, leave a voicemail or send a text — I&apos;ll
-          get back to you the same day.
+          I&apos;m the founder. I run this company.
         </p>
         <p style={S.p}>
           We&apos;re a young company. We don&apos;t have hundreds of testimonials

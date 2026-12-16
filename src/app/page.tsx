@@ -3,7 +3,7 @@
  *
  * Anyone landing here typed the URL or clicked through Google (no token).
  * One screen, one job: get them to type their former address (warm path)
- * or text Nathan (warmer path). Everything else moved to /how-it-works
+ * or ask Lauren. Everything else moved to /how-it-works
  * and /why-us as secondary pages we may build later.
  *
  * Uses the same pass.css design system as /s/[token] so the brand reads
