@@ -559,11 +559,11 @@ function CaseCard({ token, onTalkToLauren }: { token: TokenView; onTalkToLauren:
 const FAQS: Array<{ q: string; a: string }> = [
   {
     q: 'Who is RefundLocators?',
-    a: `RefundLocators is the surplus-recovery arm of FundLocators LLC — a private Ohio company. For years our sister brand Defender Homeowner Advocates has worked complex Ohio real estate cases: foreclosure defense, probate, surplus funds, partition disputes, lien clearance — the kind of cases other firms walk away from. We're local, owned and run by Ohioans, and if your case is the kind that needs a face-to-face meeting, we'll drive to you. A licensed Ohio attorney on our team files every claim through the {county} County court.`,
+    a: `RefundLocators is the name FundLocators LLC does business under. We're a private company registered with the Ohio Secretary of State. We help former homeowners recover surplus funds: the money left over after a sheriff's sale. If your case is the kind that needs a face-to-face meeting, we'll drive to you. A licensed Ohio attorney on our team files every claim through the {county} County court.`,
   },
   {
     q: 'Is this a scam?',
-    a: `No. We are a private Ohio company working with a licensed Ohio attorney. The surplus amount shown above comes from public county court records — you can verify it yourself at the {county} County Clerk of Courts website. We only make money if you get paid.`,
+    a: `No. We are a private company registered with the Ohio Secretary of State, working with a licensed Ohio attorney. The surplus amount shown above comes from public county court records — you can verify it yourself at the {county} County Clerk of Courts website. We only make money if you get paid.`,
   },
   {
     q: 'How do you know about my case?',
@@ -619,7 +619,7 @@ function FAQ({ token }: { token: TokenView }) {
         <div className="pass-footer-logo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/s-assets/logo-mark.svg" alt="" width={16} height={16} />
-          <span>RefundLocators · an Ohio company</span>
+          <span>RefundLocators · registered in Ohio</span>
         </div>
         <div className="pass-footer-legal">
           FundLocators LLC. Not a government service. Not a law firm. We partner with
